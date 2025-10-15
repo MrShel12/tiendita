@@ -5,22 +5,40 @@
     <div class="card" *ngFor="let producto of productos">
       <img [src]="producto.imagen" [alt]="producto.nombre" />
       <h3>{{ producto.nombre }}</h3>
-      <p>\${{ producto.precio }}</p>
+      <p>Precio: ${{ producto.precio }}</p>
       <button (click)="agregar(producto.nombre)">Agregar</button>
     </div>
   </div>
 
   <div class="carrito">
     <h2>🛒 Carrito</h2>
+
     <ul>
       <li *ngFor="let item of listaCarrito()">
-        <span>{{ item.cantidad }} {{ item.nombre }}{{ item.cantidad > 1 ? 's' : '' }}</span>
+        <div class="info">
+          <strong>{{ item.cantidad }}</strong>
+          <span>
+            {{ item.cantidad > 1 ? item.plural : item.nombre }}
+          </span>
+        </div>
+
         <div class="acciones">
+          <span class="precio">
+            ${{ item.subtotal }}
+          </span>
           <button (click)="agregar(item.nombre)">+</button>
           <button (click)="quitar(item.nombre)">–</button>
         </div>
       </li>
     </ul>
+
     <p *ngIf="listaCarrito().length === 0">El carrito está vacío.</p>
+
+    <div *ngIf="listaCarrito().length > 0" class="total">
+      <p><strong>Total: ${{ total() }}</strong></p>
+      <button class="confirmar" (click)="confirmarCompra()">Confirmar compra</button>
+    </div>
+
+    <p class="mensaje" *ngIf="mensaje()">{{ mensaje() }}</p>
   </div>
 </div>
