@@ -10,5 +10,5 @@ import { CommonModule } from '@angular/common'; // 👈 importante
   styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('Tiendota');
+  protected readonly title = signal('');
 }

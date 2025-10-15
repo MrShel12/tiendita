@@ -1,9 +1,22 @@
+/* Fuente agradable desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
 .contenedor {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  font-family: Arial, sans-serif;
+  font-family: 'Roboto', sans-serif; /* fuente suave y moderna */
+  color: #333; /* texto gris oscuro en lugar de negro puro */
+  
+  /* Fondo de imagen con overlay suave */
+  background-image: linear-gradient(rgba(255, 182, 193, 0.3), rgba(255, 182, 193, 0.3)),
+                    url('https://i.pinimg.com/736x/1c/3f/4b/1c3f4be65726e87a2e0b3f469c59885f.jpg');
+  background-size: cover;      
+  background-position: center; 
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  padding: 2rem 0;
 }
 
 .productos {
@@ -16,16 +29,17 @@
 .card {
   border: 1px solid #ddd;
   padding: 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
   width: 160px;
   text-align: center;
-  background: white;
-  transition: transform 0.2s ease;
+  background: rgba(255, 255, 255, 0.9); /* fondo semi-transparente */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: #444; /* texto gris suave */
 }
 
 .card:hover {
   transform: scale(1.05);
-  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
 }
 
 .card img {
@@ -36,24 +50,33 @@
 }
 
 .card button {
-  background: #4CAF50;
+  background: #ff79c6; /* rosa suave */
   color: white;
   border: none;
   padding: 0.4rem 0.8rem;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .card button:hover {
-  background: #43a047;
+  background: #ff4fa3;
 }
 
 .carrito {
   width: 320px;
-  border: 2px solid #aaa;
+  border: 2px solid #ccc;
   padding: 1rem;
-  border-radius: 10px;
-  background: #fafafa;
+  border-radius: 12px;
+  
+  /* Fondo con imagen + overlay suave */
+  background-image: linear-gradient(rgba(255, 192, 203, 0.4), rgba(255, 182, 193, 0.4)), 
+                    url('https://i.pinimg.com/736x/bc/01/7e/bc017e4262c853e6ee133e6059280afe.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #222; /* gris oscuro suave */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 .carrito ul {
@@ -76,21 +99,22 @@
 
 .precio {
   margin-right: 10px;
-  color: #444;
+  color: #555; /* gris medio */
 }
 
 .acciones button {
   margin-left: 5px;
-  background: #2196F3;
+  background: #6c5ce7; /* violeta suave */
   color: white;
   border: none;
-  border-radius: 4px;
-  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
   cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
 .acciones button:last-child {
-  background: #f44336;
+  background: #e17055; /* rojo suave */
 }
 
 .acciones button:hover {
@@ -102,24 +126,26 @@
   margin-top: 1rem;
   padding-top: 1rem;
   text-align: center;
+  color: #333;
 }
 
 .confirmar {
-  background: #673ab7;
-  color: white;
+  background: #ffb6c1; /* rosa pastel */
+  color: #222; /* gris oscuro para contraste */
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .confirmar:hover {
-  background: #5e35b1;
+  background: #ff8fb1;
 }
 
 .mensaje {
   text-align: center;
-  font-weight: bold;
-  color: #2e7d32;
+  font-weight: 500;
+  color: #2e7d32; /* verde suave */
   margin-top: 10px;
 }
